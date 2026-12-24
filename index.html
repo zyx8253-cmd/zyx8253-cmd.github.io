@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hana's Smart Guide — Smart, practical everyday tips</title>
+  <meta name="description" content="Smart, practical everyday tips with Hana ✨ Useful guides that actually help. Watch Hana's Smart Guide on YouTube and TikTok.">
+  <meta name="theme-color" content="#FAF7F0">
+  <meta name="color-scheme" content="light">
+
+  <!--
+    Deployment note: these absolute URLs assume GitHub Pages at
+    https://zyx8253-cmd.github.io/ (repo: zyx8253-cmd.github.io).
+    If the site is hosted at a different address, update the 4 URLs marked [CANONICAL].
+  -->
+  <link rel="canonical" href="https://zyx8253-cmd.github.io/"> <!-- [CANONICAL] -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hana's Smart Guide">
+  <meta property="og:title" content="Hana's Smart Guide"> <!-- [CANONICAL] keep in sync with title -->
+  <meta property="og:description" content="Smart, practical everyday tips with Hana ✨ Useful guides that actually help.">
+  <meta property="og:url" content="https://zyx8253-cmd.github.io/"> <!-- [CANONICAL] -->
+  <meta property="og:image" content="https://zyx8253-cmd.github.io/assets/hana-profile.jpg"> <!-- [CANONICAL] -->
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Hana smiling in a yellow top">
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hana's Smart Guide">
+  <meta name="twitter:description" content="Smart, practical everyday tips with Hana ✨ Useful guides that actually help.">
+  <meta name="twitter:image" content="https://zyx8253-cmd.github.io/assets/hana-profile.jpg">
+
+  <!-- Inline favicon (no extra file needed) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23FDE047'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='800' text-anchor='middle' fill='%232B2823'%3EH%3C/text%3E%3C/svg%3E">
+
+  <!-- Web font (Inter) — if it cannot load, the system sans-serif stack below is used -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+
+  <style>
+    :root {
+      --cream: #FAF7F0;
+      --cream-deep: #F4EEE1;
+      --card: #FFFFFF;
+      --ink: #2B2823;
+      --muted: #6C6558;
+      --yellow: #FDE047;
+      --yellow-deep: #FACC15;
+      --line: #ECE3D0;
+      --shadow: 0 10px 24px rgba(74, 61, 26, 0.08), 0 2px 6px rgba(74, 61, 26, 0.05);
+      --shadow-hover: 0 16px 32px rgba(74, 61, 26, 0.13), 0 3px 8px rgba(74, 61, 26, 0.07);
+      --radius: 22px;
+      --yt: #FF0000;
+      --tt: #161616;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(120% 55% at 8% -6%, #FFF3BE 0%, rgba(255, 243, 190, 0) 58%),
+        radial-gradient(90% 45% at 100% 12%, #FFE9D6 0%, rgba(255, 233, 214, 0) 55%),
+        var(--cream);
+      background-attachment: fixed;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 36px 20px 32px;
+      padding-left: max(20px, env(safe-area-inset-left));
+      padding-right: max(20px, env(safe-area-inset-right));
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      background: conic-gradient(from 210deg, var(--yellow), #FFE9A8, var(--yellow) 65%, #FFF3BE);
+      z-index: 0;
+    }
+
+    .avatar {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 10px 26px rgba(90, 70, 20, 0.18);
+      background: #FDE68A;
+    }
+
+    .spark {
+      position: absolute;
+      z-index: 2;
+      right: -8px;
+      bottom: 2px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 10px rgba(90, 70, 20, 0.18);
+    }
+
+    .spark svg { width: 16px; height: 16px; color: var(--ink); }
+
+    .channel-name {
+      margin: 0 0 8px;
+      font-size: clamp(1.9rem, 8.4vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+
+    .tagline {
+      margin: 0 0 18px;
+      max-width: 34ch;
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .tagline span { display: block; }
+    .tagline .tagline-lead { color: var(--ink); font-weight: 600; }
+
+    /* ---------- Share button ---------- */
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid #EBCB32;
+      background: var(--yellow);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(202, 160, 10, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .share-btn svg { width: 19px; height: 19px; flex: none; }
+
+    .share-btn:hover {
+      background: #FFE45C;
+      box-shadow: 0 9px 20px rgba(202, 160, 10, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .share-btn:active { transform: scale(0.97); }
+
+    /* ---------- Sections ---------- */
+    .section { margin-top: 22px; }
+
+    .section-title {
+      margin: 0 0 10px 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 72px;
+      padding: 14px 14px 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: #E2D5B8;
+    }
+
+    .link-card:active { transform: scale(0.985); }
+
+    .icon-badge {
+      flex: none;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      color: #FFFFFF;
+    }
+
+    .icon-badge svg { width: 25px; height: 25px; }
+
+    .icon-badge--yt { background: var(--yt); box-shadow: 0 6px 12px rgba(255, 0, 0, 0.18); }
+    .icon-badge--tt { background: var(--tt); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18); }
+
+    .card-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .card-sub {
+      margin-top: 2px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .chev {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      color: #B4A98F;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .link-card:hover .chev { transform: translateX(3px); color: var(--ink); }
+
+    /* ---------- Featured Shorts ---------- */
+    .short-card { padding: 12px; gap: 14px; min-height: 0; }
+
+    .thumb {
+      position: relative;
+      flex: none;
+      width: 68px;
+      height: 121px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #FDE047 0%, #F5B942 55%, #E8894A 100%);
+      box-shadow: 0 4px 12px rgba(74, 61, 26, 0.16);
+    }
+
+    .thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 30px;
+      height: 30px;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(20, 18, 14, 0.55);
+      color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      backdrop-filter: blur(2px);
+    }
+
+    .thumb-play svg { width: 14px; height: 14px; margin-left: 2px; }
+
+    .thumb--fallback .thumb-play,
+    .short-card:hover .thumb-play { opacity: 1; }
+
+    .short-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #C99A0A;
+    }
+
+    .short-kicker svg { width: 13px; height: 13px; }
+
+    .short-card .card-title { font-size: 1.02rem; }
+    .short-card .card-sub { font-size: 0.82rem; }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer p { margin: 0; }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(26px, env(safe-area-inset-bottom));
+      z-index: 20;
+      transform: translate(-50%, 16px);
+      max-width: calc(100vw - 40px);
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFDF5;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 12px 26px rgba(30, 24, 10, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ---------- Focus & motion ---------- */
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+      border-radius: 14px;
+    }
+    .share-btn:focus-visible, .toast:focus-visible { border-radius: 999px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* ---------- Small tablets / desktop ---------- */
+    @media (min-width: 560px) {
+      .page { padding-top: 48px; padding-bottom: 40px; }
+      .card-list { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <header class="hero">
+        <div class="avatar-wrap">
+          <img class="avatar" src="assets/hana-profile.jpg" alt="Hana smiling in a yellow top" width="600" height="600" fetchpriority="high" decoding="async">
+          <span class="spark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8c.5 4.6 2.3 7.6 4.7 8.9 1 .55 2.2.9 3.5 1.1v.4c-4.6.5-7.6 2.3-8.9 4.7-.55 1-.9 2.2-1.1 3.5h-.4c-.5-4.6-2.3-7.6-4.7-8.9-1-.55-2.2-.9-3.5-1.1v-.4c4.6-.5 7.6-2.3 8.9-4.7.55-1 .9-2.2 1.1-3.5h.4z"/></svg>
+          </span>
+        </div>
+        <h1 class="channel-name">Hana's Smart Guide</h1>
+        <p class="tagline">
+          <span class="tagline-lead">Smart, practical everyday tips with Hana ✨</span>
+          <span>Useful guides that actually help.</span>
+        </p>
+        <button class="share-btn" id="share-btn" type="button" aria-label="Copy page link to share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Share
+        </button>
+      </header>
+
+      <section class="section" aria-labelledby="follow-title">
+        <h2 class="section-title" id="follow-title">Find me here</h2>
+        <div class="card-list">
+          <a class="link-card" href="https://www.youtube.com/@hanassmartguide" target="_blank" rel="noopener noreferrer" aria-label="YouTube, @hanassmartguide (opens in a new tab)">
+            <span class="icon-badge icon-badge--yt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+            </span>
+            <span class="card-text">
+              <span class="card-title">YouTube</span>
+              <span class="card-sub">@hanassmartguide</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+
+          <a class="link-card" href="https://www.tiktok.com/@quicklifehacks60s" target="_blank" rel="noopener noreferrer" aria-label="TikTok, @quicklifehacks60s (opens in a new tab)">
+            <span class="icon-badge icon-badge--tt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </span>
+            <span class="card-text">
+              <span class="card-title">TikTok</span>
+              <span class="card-sub">@quicklifehacks60s</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="shorts-title">
+        <h2 class="section-title" id="shorts-title">Featured Shorts</h2>
+        <div class="card-list">
+          <a class="link-card short-card" href="https://www.youtube.com/shorts/tT2bPOzoTGM" target="_blank" rel="noopener noreferrer" aria-label="Holiday Produce Storage Tips — watch Short on YouTube (opens in a new tab)">
+            <span class="thumb">
+              <img src="https://i.ytimg.com/vi/tT2bPOzoTGM/oar2.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </span>
+            <span class="card-text">
+              <span class="short-kicker">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-3.5-6.62L6 6.94a3.74 3.74 0 0 0 .23 6.74l1.2.49L6 14.93a3.75 3.75 0 0 0 3.5 6.63l8.5-4.5a3.74 3.74 0 0 0-.23-6.74zm-3.6 4.1l-.1.06-4.4 2.33.83-2.46-2.36-.99a1.74 1.74 0 0 1-.11-3.15l4.4-2.32-.83 2.46 2.36.98a1.75 1.75 0 0 1 .11 3.16z"/></svg>
+                Short
+              </span>
+              <span class="card-title">Holiday Produce Storage Tips</span>
+              <span class="card-sub">Watch on YouTube</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+
+          <a class="link-card short-card" href="https://www.youtube.com/shorts/sNxhig2PyN0" target="_blank" rel="noopener noreferrer" aria-label="Bathroom Cleaning Hacks — watch Short on YouTube (opens in a new tab)">
+            <span class="thumb">
+              <img src="https://i.ytimg.com/vi/sNxhig2PyN0/oar2.jpg" alt="" width="1080" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </span>
+            <span class="card-text">
+              <span class="short-kicker">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-3.5-6.62L6 6.94a3.74 3.74 0 0 0 .23 6.74l1.2.49L6 14.93a3.75 3.75 0 0 0 3.5 6.63l8.5-4.5a3.74 3.74 0 0 0-.23-6.74zm-3.6 4.1l-.1.06-4.4 2.33.83-2.46-2.36-.99a1.74 1.74 0 0 1-.11-3.15l4.4-2.32-.83 2.46 2.36.98a1.75 1.75 0 0 1 .11 3.16z"/></svg>
+                Short
+              </span>
+              <span class="card-title">Bathroom Cleaning Hacks</span>
+              <span class="card-sub">Watch on YouTube</span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!--
+        ============================================================
+        PARTNER / AFFILIATE SECTION — TEMPLATE ONLY (not shown)
+        ============================================================
+        Kept hidden until a real, verified link is ready. To enable:
+        1. Remove this comment wrapper.
+        2. Replace every REPLACE_WITH_* value below with the real URL.
+        3. Use rel="sponsored noopener noreferrer" on affiliate links.
+        4. Never publish placeholder or broken links.
+
+        <section class="section" id="recommended" aria-labelledby="recommended-title">
+          <h2 class="section-title" id="recommended-title">Recommended</h2>
+          <div class="card-list">
+            <a class="link-card" href="REPLACE_WITH_AFFILIATE_URL" target="_blank" rel="sponsored noopener noreferrer">
+              <span class="icon-badge" style="background:#FDE047;color:#2B2823" aria-hidden="true">★</span>
+              <span class="card-text">
+                <span class="card-title">REPLACE_WITH_PRODUCT_NAME</span>
+                <span class="card-sub">REPLACE_WITH_SHORT_NOTE</span>
+              </span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </section>
+        ============================================================
+      -->
+
+      <footer class="footer">
+        <p>© 2026 Hana's Smart Guide</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Production address used when the page is opened locally (file://).
+      var FALLBACK_URL = "https://zyx8253-cmd.github.io/";
+      var shareBtn = document.getElementById("share-btn");
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+
+      function pageUrl() {
+        if (location.protocol === "https:" || location.protocol === "http:") {
+          return location.href.split("#")[0];
+        }
+        return FALLBACK_URL;
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove("is-visible");
+        }, 2200);
+      }
+
+      function legacyCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () {
+            return legacyCopy(text);
+          });
+        }
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      shareBtn.addEventListener("click", function () {
+        var url = pageUrl();
+        copyText(url).then(function (ok) {
+          if (ok) {
+            showToast("Link copied! ✨");
+          } else {
+            showToast("Copy this link: " + url);
+          }
+        });
+      });
+
+      // Graceful fallback if a Shorts thumbnail cannot load.
+      Array.prototype.forEach.call(document.querySelectorAll(".thumb img"), function (img) {
+        img.addEventListener("error", function () {
+          var box = img.parentElement;
+          if (box) box.classList.add("thumb--fallback");
+          img.remove();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
